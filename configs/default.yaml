@@ -1,0 +1,44 @@
+# FGTR default configuration.
+# Secrets (API key, base URL) are NOT here; they live in `.env` / environment.
+
+llm:
+  chat_model: gpt-4o-mini       # backbone for parsing/mapping/range-parsing
+  embedding_model: text-embedding-3-small
+  temperature: 0.2
+  max_retries: 3
+  request_timeout: 60
+
+# Stage 1: schema retrieval
+schema_retrieval:
+  vote_passes: 5                # K self-consistency passes
+  appear_ratio: 0.6             # theta: keep columns appearing in >= ratio * passes
+  shuffle_columns: true         # randomize column order each pass (positional-bias mitigation)
+  join_keys:
+    mode: declared_fk           # declared_fk | omega  (omega = paper's value-overlap discovery)
+    omega:
+      semantic_weight: 1.0
+      jaccard_weight: 1.0
+
+# Stage 2: cell retrieval
+cell_retrieval:
+  index:
+    type: hnsw                  # ANN index over each column's unique values
+    batch_size: 256
+    normalize_lower: false
+    enable_cache: true
+  top_k: [1, 3, 5]              # evaluation cutoffs
+  adaptive_k: true              # top-1 -> top-n when range parsing yields n keywords
+
+# Datasets (relative to the repo root; override per run via --dataset)
+datasets:
+  bird:
+    db_dir: data/bird/sqlite           # <db_id>/<db_id>.sqlite
+    questions: data/bird/questions.json
+  spider:
+    db_dir: data/spider/sqlite
+    questions: data/spider/questions.json
+
+paths:
+  index_dir: data/index          # built ANN indexes (git-ignored)
+  output_dir: outputs            # run results (git-ignored)
+  cache_path: data/cache/embedding_cache.sqlite

@@ -1,0 +1,37 @@
+# ---- Secrets ----
+.env
+*.key
+*.pem
+
+# ---- Data, indexes, model artifacts (do NOT commit) ----
+data/
+**/faiss_index/
+**/*.index
+**/*.meta.pkl
+**/embedding_cache.sqlite
+*.sqlite
+*.sqlite3
+*.db
+
+# ---- Outputs ----
+outputs/
+**/output/
+*.log
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# ---- Tooling / IDE / OS ----
+.idea/
+.vscode/
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
